@@ -1060,8 +1060,9 @@ h1 span {
 }
 .repository-controls {
   display: grid;
-  grid-template-columns: minmax(220px, 1fr) 160px 180px;
+  grid-template-columns: repeat(2, minmax(0, 180px));
   gap: 12px;
+  max-width: 372px;
   margin-top: 25px;
 }
 .repository-controls label {
@@ -1073,7 +1074,6 @@ h1 span {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.repository-controls input,
 .repository-controls select {
   width: 100%;
   min-height: 42px;
@@ -1086,13 +1086,9 @@ h1 span {
   letter-spacing: normal;
   text-transform: none;
 }
-.repository-controls input {
-  padding: 0 12px;
-}
 .repository-controls select {
   padding: 0 34px 0 12px;
 }
-.repository-controls input:focus,
 .repository-controls select:focus {
   border-color: #87977b;
   outline: 2px solid rgb(215 125 93 / 35%);
@@ -1726,9 +1722,6 @@ h1 span {
     align-items: start;
     flex-direction: column;
   }
-  .repository-controls {
-    grid-template-columns: minmax(0, 1fr) 160px 180px;
-  }
   .repository-grid {
     gap: 12px;
   }
@@ -1740,12 +1733,6 @@ h1 span {
   }
 }
 @media (max-width: 600px) {
-  .repository-controls {
-    grid-template-columns: 1fr;
-  }
-  .repository-search {
-    grid-column: auto;
-  }
   .repository-section {
     margin-top: 30px;
   }

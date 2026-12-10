@@ -5,7 +5,6 @@ import { fetchPublicRepositories, githubUsername } from '../utils/github.js'
 const repositories = ref([])
 const loading = ref(true)
 const errorMessage = ref('')
-const searchQuery = ref('')
 const selectedLanguage = ref('All')
 const sortOrder = ref('updated')
 
@@ -34,12 +33,8 @@ const availableLanguages = computed(() => {
 })
 
 const filteredRepositories = computed(() => {
-  const query = searchQuery.value.trim().toLowerCase()
   const filtered = repositories.value.filter((repository) => {
-    const matchesLanguage =
-      selectedLanguage.value === 'All' || repository.language === selectedLanguage.value
-    const searchableText = `${repository.name} ${repository.description || ''}`.toLowerCase()
-    return matchesLanguage && (!query || searchableText.includes(query))
+    return selectedLanguage.value === 'All' || repository.language === selectedLanguage.value
   })
 
   return [...filtered].sort((first, second) => {
@@ -92,14 +87,6 @@ onMounted(loadRepositories)
 
     <template v-else>
       <div class="repository-controls" role="group" aria-label="Repository filters">
-        <label class="repository-search">
-          <span>Search projects</span>
-          <input
-            v-model="searchQuery"
-            type="search"
-            placeholder="Name or description"
-          />
-        </label>
         <label>
           <span>Language</span>
           <select v-model="selectedLanguage">
