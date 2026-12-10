@@ -10,10 +10,10 @@ const skillGroups = [
 ]
 
 const palette = [
-  { name: 'Ink', value: '#182a2b', className: 'ink' },
-  { name: 'Parchment', value: '#f5f2eb', className: 'parchment' },
-  { name: 'Moss', value: '#87977b', className: 'moss' },
-  { name: 'Clay', value: '#d77d5d', className: 'clay' },
+  { name: 'Midnight', value: '#111216', className: 'ink' },
+  { name: 'Violet', value: '#A78BFA', className: 'violet' },
+  { name: 'Green', value: '#7BC99A', className: 'moss' },
+  { name: 'Signal red', value: '#F0645A', className: 'clay' },
 ]
 </script>
 
@@ -180,7 +180,9 @@ const palette = [
                 >
               </div>
             </div>
-            <p class="card-footnote">Calm, natural colors with a warm accent for contrast.</p>
+            <p class="card-footnote">
+              A midnight base with purposeful violet, green, and red accents.
+            </p>
           </article>
         </div>
       </div>
@@ -202,12 +204,12 @@ const palette = [
 
 .about-milestone {
   padding: 20px 22px;
-  border: 1px solid #d7d8cf;
-  background: #f8f6f0;
+  border: 1px solid var(--border);
+  background: var(--surface);
 }
 
 .about-milestone > span {
-  color: #718268;
+  color: var(--moss);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -224,7 +226,7 @@ const palette = [
 
 .about-milestone p {
   margin: 0;
-  color: #626d66;
+  color: var(--muted);
   font-size: 13px;
   line-height: 1.75;
 }
@@ -233,13 +235,13 @@ const palette = [
   display: inline-flex;
   gap: 7px;
   margin-top: 15px;
-  color: #46554c;
+  color: var(--ink);
   font-size: 11px;
   font-weight: 700;
 }
 
 .about-project-link span {
-  color: #d77d5d;
+  color: var(--clay);
 }
 
 .about-skills-section {
@@ -247,7 +249,7 @@ const palette = [
   grid-template-columns: 0.58fr 1.42fr;
   gap: 62px;
   padding-block: 48px 78px;
-  border-top: 1px solid #deddd4;
+  border-top: 1px solid var(--border);
 }
 
 .about-skills-content {
@@ -269,7 +271,7 @@ const palette = [
 
 .about-skills-content p {
   margin: 0 0 11px;
-  color: #626d66;
+  color: var(--muted);
   font-size: 12px;
   line-height: 1.85;
 }
@@ -282,7 +284,7 @@ const palette = [
 
 .about-skill-group h3 {
   margin: 0 0 8px;
-  color: #626d66;
+  color: var(--muted);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -300,9 +302,9 @@ const palette = [
 
 .about-skill-list li {
   padding: 7px 9px;
-  border: 1px solid #d7d8cf;
-  background: #f8f6f0;
-  color: #46554c;
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+  color: var(--ink);
   font-size: 11px;
   font-weight: 600;
 }
@@ -313,7 +315,7 @@ const palette = [
 
 .about-interests-section {
   padding-block: 65px 72px;
-  background: #ebe9e0;
+  background: var(--surface);
 }
 
 .about-interests-layout {
@@ -332,8 +334,8 @@ const palette = [
 
 .about-interest-list li {
   padding: 13px 0;
-  border-bottom: 1px solid #d2d2c8;
-  color: #626d66;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
   font-size: 11px;
   line-height: 1.6;
 }

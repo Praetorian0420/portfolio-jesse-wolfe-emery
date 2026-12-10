@@ -19,19 +19,24 @@ import SiteHeader from './components/SiteHeader.vue'
 
 :root {
   font-family: 'DM Sans', sans-serif;
-  color: #182a2b;
-  background: #f5f2eb;
+  color: #f3f1f5;
+  background: #111216;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
   font-weight: 400;
-  --ink: #182a2b;
-  --paper: #f5f2eb;
-  --moss: #87977b;
-  --clay: #d77d5d;
-  --muted: #727b73;
+  color-scheme: dark;
+  --ink: #f3f1f5;
+  --paper: #111216;
+  --moss: #7bc99a;
+  --clay: #f0645a;
+  --muted: #b7b1be;
+  --surface: #1c1d22;
+  --surface-raised: #25232b;
+  --border: #3c3944;
+  --accent-purple: #a78bfa;
   --serif: 'DM Serif Display', Georgia, serif;
 }
 
@@ -613,29 +618,32 @@ h1 span {
 .swatch-color {
   width: 34px;
   height: 28px;
-  border: 1px solid rgb(24 42 43 / 8%);
+  border: 1px solid rgb(255 255 255 / 12%);
 }
 .swatch-color.ink {
-  background: #182a2b;
+  background: #111216;
 }
 .swatch-color.parchment {
-  background: #f5f2eb;
+  background: #f3f1f5;
+}
+.swatch-color.violet {
+  background: #a78bfa;
 }
 .swatch-color.moss {
-  background: #87977b;
+  background: #7bc99a;
 }
 .swatch-color.clay {
-  background: #d77d5d;
+  background: #f0645a;
 }
 .swatch-label {
   display: flex;
   flex: 1;
   justify-content: space-between;
-  color: #4c5a52;
+  color: #f3f1f5;
   font-size: 9px;
 }
 .swatch-label small {
-  color: #97978c;
+  color: #b7b1be;
   font-size: 8px;
 }
 
@@ -977,8 +985,6 @@ h1 span {
 }
 
 .portfolio-home {
-  --ink: #182a2b;
-  --paper: #f5f2eb;
   min-height: 100vh;
   color: var(--ink);
   background: var(--paper);
@@ -1926,5 +1932,186 @@ h1 span {
     min-height: 58px;
     font-size: 8px;
   }
+}
+
+.portfolio-home {
+  color: var(--ink);
+  background: var(--paper);
+}
+.portfolio-header,
+.portfolio-page-heading,
+.portfolio-footer,
+.goals-section,
+.repository-all-section {
+  border-color: var(--border);
+}
+.portfolio-monogram,
+.github-profile-link,
+.retry-button {
+  border-color: var(--border);
+}
+.portfolio-nav a,
+.portfolio-page-title p,
+.repository-section-heading > p,
+.repository-count,
+.repository-status,
+.repository-details,
+.portfolio-footer > div {
+  color: var(--muted);
+}
+.portfolio-nav a:hover,
+.portfolio-nav a.is-active,
+.portfolio-wordmark,
+.portfolio-role,
+.portfolio-page-title h1,
+.portfolio-footer > div span:first-child,
+.retry-button {
+  color: var(--ink);
+}
+.portfolio-hero,
+.home-projects-section,
+.about-interests-section,
+.site-plan-section {
+  background: var(--surface);
+}
+.portfolio-eyebrow,
+.section-label,
+.repository-mark,
+.goal-number {
+  color: var(--moss);
+}
+.portfolio-eyebrow span,
+.section-label span,
+.goals-mark,
+.portfolio-button span,
+.portfolio-secondary-link span,
+.contact-back-to-top span,
+.github-profile-link span,
+.repository-card h2 a span,
+.home-github-link span {
+  color: var(--clay);
+}
+.portfolio-hero h1 span,
+.repository-card h2 a:hover,
+.contact-back-to-top:hover {
+  color: var(--moss);
+}
+.portfolio-role,
+.about-copy h1,
+.goals-heading h2,
+.site-plan-heading h2,
+.about-skills-content h2,
+.about-interests-layout h2,
+.repository-section-heading h2,
+.home-projects-heading h2 {
+  color: var(--ink);
+}
+.portfolio-lede,
+.about-copy p,
+.goals-heading p,
+.goal-card p,
+.site-plan-heading p,
+.about-skills-content p,
+.about-interest-list li,
+.repository-description,
+.home-project-status {
+  color: var(--muted);
+}
+.portfolio-button {
+  color: #111216;
+  background: var(--accent-purple);
+}
+.portfolio-button:hover {
+  color: #111216;
+  background: #b99fff;
+}
+.portfolio-portrait figcaption {
+  color: var(--ink);
+  background: var(--surface-raised);
+}
+.portfolio-portrait figcaption span:last-child {
+  color: var(--muted);
+}
+.hero-side-note {
+  color: var(--muted);
+}
+.about-milestone,
+.goal-card,
+.portfolio-blueprint .blueprint-card,
+.repository-card {
+  border-color: var(--border);
+  background: var(--surface-raised);
+}
+.repository-card-featured {
+  border-color: #51466a;
+  background: #24212d;
+}
+.repository-language {
+  border-color: var(--border);
+  color: var(--moss);
+  background: var(--surface);
+}
+.repository-card:hover {
+  border-color: var(--accent-purple);
+  box-shadow: 0 12px 26px rgb(0 0 0 / 24%);
+}
+.repository-controls label {
+  color: var(--muted);
+}
+.repository-controls select {
+  border-color: var(--border);
+  color: var(--ink);
+  background: var(--surface-raised);
+  color-scheme: dark;
+}
+.repository-controls select:focus {
+  border-color: var(--accent-purple);
+  outline-color: rgb(167 139 250 / 40%);
+}
+.github-profile-link,
+.contact-back-to-top,
+.home-github-link {
+  color: var(--ink);
+}
+.retry-button {
+  background: var(--surface-raised);
+}
+.retry-button:hover {
+  background: #302d38;
+}
+.portfolio-blueprint .card-topline {
+  color: var(--ink);
+}
+.portfolio-blueprint .card-index,
+.portfolio-blueprint .card-footnote {
+  color: var(--muted);
+}
+.portfolio-blueprint .sitemap .map-node {
+  border-color: var(--border);
+  color: var(--ink);
+  background: var(--surface);
+}
+.portfolio-blueprint .sitemap .map-node span {
+  color: var(--muted);
+}
+.portfolio-blueprint .layout-sketch {
+  border-color: var(--border);
+  background: var(--surface);
+}
+.portfolio-blueprint .swatch-label {
+  color: var(--ink);
+}
+.portfolio-blueprint .swatch-label small {
+  color: var(--muted);
+}
+.portfolio-nav a:focus-visible,
+.portfolio-wordmark:focus-visible,
+.portfolio-button:focus-visible,
+.portfolio-secondary-link:focus-visible,
+.github-profile-link:focus-visible,
+.repository-card a:focus-visible,
+.retry-button:focus-visible,
+.about-project-link:focus-visible {
+  outline-color: var(--accent-purple);
 }
 </style>
