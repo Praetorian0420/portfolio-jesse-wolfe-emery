@@ -1,27 +1,18 @@
 <template>
   <div class="site-shell portfolio-home">
-    <header class="portfolio-header">
-      <RouterLink class="portfolio-wordmark" to="/" aria-label="Jesse Wolfe-Emery home">
-        <span class="portfolio-monogram">JW</span>
-        <span>Jesse Wolfe-Emery</span>
-      </RouterLink>
-      <nav class="portfolio-nav" aria-label="Main navigation">
-        <RouterLink to="/" exact-active-class="is-active">Home</RouterLink>
-        <RouterLink to="/about" active-class="is-active">About</RouterLink>
-        <RouterLink to="/portfolio" active-class="is-active">Portfolio</RouterLink>
-      </nav>
-    </header>
-
-    <RouterView />
-
-    <footer class="portfolio-footer">
-      <div class="portfolio-container">
-        <span>Jesse Wolfe-Emery</span>
-        <span>Learning today. Building for tomorrow.</span>
-      </div>
-    </footer>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <SiteHeader />
+    <div id="main-content">
+      <RouterView />
+    </div>
+    <SiteFooter />
   </div>
 </template>
+
+<script setup>
+import SiteFooter from './components/SiteFooter.vue'
+import SiteHeader from './components/SiteHeader.vue'
+</script>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap');
@@ -992,6 +983,23 @@ h1 span {
   color: var(--ink);
   background: var(--paper);
 }
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 10px;
+  left: 10px;
+  padding: 10px 14px;
+  border-radius: 3px;
+  color: white;
+  background: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  transform: translateY(-150%);
+  transition: transform 0.2s ease;
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
 .portfolio-container {
   width: min(1120px, calc(100% - 64px));
   margin-inline: auto;
@@ -1038,6 +1046,57 @@ h1 span {
 }
 .portfolio-nav a.is-active {
   color: #182a2b;
+}
+.repository-card {
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.repository-card:hover {
+  border-color: #adb7a6;
+  box-shadow: 0 12px 26px rgb(24 42 43 / 7%);
+  transform: translateY(-3px);
+}
+.repository-controls {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 160px 180px;
+  gap: 12px;
+  margin-top: 25px;
+}
+.repository-controls label {
+  display: grid;
+  gap: 7px;
+  color: #626d66;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.repository-controls input,
+.repository-controls select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid #d7d8cf;
+  border-radius: 3px;
+  color: #182a2b;
+  background: #f8f6f0;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.repository-controls input {
+  padding: 0 12px;
+}
+.repository-controls select {
+  padding: 0 34px 0 12px;
+}
+.repository-controls input:focus,
+.repository-controls select:focus {
+  border-color: #87977b;
+  outline: 2px solid rgb(215 125 93 / 35%);
+  outline-offset: 1px;
 }
 .portfolio-nav .nav-contact {
   padding: 10px 15px;
@@ -1144,7 +1203,7 @@ h1 span {
 }
 .portfolio-portrait {
   position: relative;
-  width: min(100%, 220px);
+  width: min(100%, 260px);
   justify-self: center;
   margin: 0;
   padding: 0;
@@ -1274,7 +1333,7 @@ h1 span {
 }
 .goals-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
 .goal-card {
@@ -1432,6 +1491,45 @@ h1 span {
 .home-next-section .contact-back-to-top span {
   color: #d77d5d;
 }
+.home-projects-section {
+  padding-block: 58px 68px;
+  background: #ebe9e0;
+}
+.home-projects-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+.home-projects-heading h2 {
+  margin: 11px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+.home-project-grid {
+  padding-top: 0;
+}
+.home-project-status {
+  color: #626d66;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.home-project-status p {
+  margin: 0 0 12px;
+}
+.home-github-link {
+  margin-left: 14px;
+  color: #46554c;
+  font-size: 12px;
+  font-weight: 700;
+}
+.home-github-link span {
+  color: #d77d5d;
+}
 .portfolio-page {
   min-height: calc(100vh - 144px);
   padding-block: 66px 90px;
@@ -1499,16 +1597,60 @@ h1 span {
 .repository-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  padding-top: 27px;
+  gap: 16px;
+}
+.repository-section {
+  margin-top: 38px;
+}
+.repository-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 17px;
+}
+.repository-section-heading h2 {
+  margin: 10px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+.repository-section-heading > p {
+  max-width: 320px;
+  margin: 0 0 3px;
+  color: #626d66;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.repository-all-section {
+  padding-top: 30px;
+  border-top: 1px solid #deddd4;
+}
+.repository-all-heading {
+  margin-bottom: 17px;
+}
+.repository-count {
+  margin: 17px 0 0;
+  color: #626d66;
+  font-size: 12px;
+  font-weight: 600;
 }
 .repository-card {
   display: flex;
-  min-height: 215px;
+  min-height: 180px;
   flex-direction: column;
-  padding: 22px;
+  padding: 20px;
   border: 1px solid #d7d8cf;
   background: #f8f6f0;
+}
+.repository-grid-featured .repository-card {
+  min-height: 205px;
+}
+.repository-card-featured {
+  border-color: #cbd1c4;
+  background: #eeece3;
 }
 .repository-card-heading,
 .repository-details {
@@ -1518,15 +1660,23 @@ h1 span {
   gap: 12px;
 }
 .repository-mark {
-  color: #829078;
-  font-size: 22px;
+  color: #718268;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 .repository-language {
-  color: #727b73;
+  padding: 5px 9px;
+  border: 1px solid #d7d8cf;
+  border-radius: 999px;
+  color: #46554c;
+  background: #f5f2eb;
   font-size: 10px;
+  font-weight: 600;
 }
 .repository-card h2 {
-  margin: 14px 0 8px;
+  margin: 18px 0 9px;
   font-family: var(--serif);
   font-size: 23px;
   font-weight: 400;
@@ -1540,15 +1690,15 @@ h1 span {
   font-size: 12px;
 }
 .repository-description {
-  margin: 0 0 20px;
+  margin: 0 0 24px;
   color: #626d66;
-  font-size: 11px;
-  line-height: 1.7;
+  font-size: 13px;
+  line-height: 1.75;
 }
 .repository-details {
   margin-top: auto;
   color: #727b73;
-  font-size: 9px;
+  font-size: 11px;
 }
 .portfolio-nav a:focus-visible,
 .portfolio-wordmark:focus-visible,
@@ -1576,8 +1726,11 @@ h1 span {
     align-items: start;
     flex-direction: column;
   }
+  .repository-controls {
+    grid-template-columns: minmax(0, 1fr) 160px 180px;
+  }
   .repository-grid {
-    grid-template-columns: 1fr;
+    gap: 12px;
   }
   .portfolio-blueprint .palette-card {
     grid-column: 1 / -1;
@@ -1587,6 +1740,26 @@ h1 span {
   }
 }
 @media (max-width: 600px) {
+  .repository-controls {
+    grid-template-columns: 1fr;
+  }
+  .repository-search {
+    grid-column: auto;
+  }
+  .repository-section {
+    margin-top: 30px;
+  }
+  .repository-section-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .repository-section-heading > p {
+    font-size: 12px;
+  }
+  .repository-grid {
+    grid-template-columns: 1fr;
+  }
   .portfolio-header {
     width: calc(100% - 36px);
     min-height: 66px;
@@ -1652,6 +1825,14 @@ h1 span {
     gap: 22px;
     padding-block: 48px 54px;
   }
+  .home-projects-section {
+    padding-block: 42px 50px;
+  }
+  .home-projects-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 18px;
+  }
   .portfolio-page {
     padding-block: 45px 60px;
   }
@@ -1665,8 +1846,11 @@ h1 span {
     font-size: 11px;
   }
   .repository-card {
-    min-height: 195px;
-    padding: 18px;
+    min-height: 170px;
+    padding: 17px;
+  }
+  .repository-grid-featured .repository-card {
+    min-height: 180px;
   }
   .about-section {
     padding-block: 48px 54px;

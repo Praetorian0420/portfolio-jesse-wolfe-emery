@@ -1,32 +1,20 @@
 <script setup>
-import { onMounted, ref } from 'vue'
-
-const githubUsername = 'Praetorian0420'
+import { computed, onMounted, ref } from 'vue'
+import RepositoryCard from '../components/RepositoryCard.vue'
+import { fetchPublicRepositories, githubUsername } from '../utils/github.js'
 const repositories = ref([])
 const loading = ref(true)
 const errorMessage = ref('')
+const searchQuery = ref('')
+const selectedLanguage = ref('All')
+const sortOrder = ref('updated')
 
 async function loadRepositories() {
   loading.value = true
   errorMessage.value = ''
 
   try {
-    const response = await fetch(
-      `https://api.github.com/users/${githubUsername}/repos?sort=updated&per_page=100`,
-      { headers: { Accept: 'application/vnd.github+json' } },
-    )
-
-    if (!response.ok) {
-      throw new Error(`GitHub returned ${response.status}. Please try again later.`)
-    }
-
-    const data = await response.json()
-
-    if (!Array.isArray(data)) {
-      throw new Error('GitHub returned an unexpected response. Please try again later.')
-    }
-
-    repositories.value = data.filter((repository) => !repository.fork)
+    repositories.value = await fetchPublicRepositories()
   } catch (error) {
     errorMessage.value =
       error instanceof Error
@@ -37,9 +25,33 @@ async function loadRepositories() {
   }
 }
 
-function formatUpdatedDate(date) {
-  return new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).format(new Date(date))
-}
+const availableLanguages = computed(() => {
+  const languages = repositories.value
+    .map((repository) => repository.language)
+    .filter((language) => Boolean(language))
+
+  return ['All', ...new Set(languages)]
+})
+
+const filteredRepositories = computed(() => {
+  const query = searchQuery.value.trim().toLowerCase()
+  const filtered = repositories.value.filter((repository) => {
+    const matchesLanguage =
+      selectedLanguage.value === 'All' || repository.language === selectedLanguage.value
+    const searchableText = `${repository.name} ${repository.description || ''}`.toLowerCase()
+    return matchesLanguage && (!query || searchableText.includes(query))
+  })
+
+  return [...filtered].sort((first, second) => {
+    if (sortOrder.value === 'name') {
+      return first.name.localeCompare(second.name)
+    }
+    return new Date(second.updated_at) - new Date(first.updated_at)
+  })
+})
+
+const highlightedRepositories = computed(() => filteredRepositories.value.slice(0, 2))
+const remainingRepositories = computed(() => filteredRepositories.value.slice(2))
 
 onMounted(loadRepositories)
 </script>
@@ -52,8 +64,8 @@ onMounted(loadRepositories)
         <div>
           <h1>My GitHub repositories.</h1>
           <p>
-            Projects and experiments from my software development journey. This list is retrieved
-            directly from my public GitHub account.
+            A selection of projects and experiments from my software development journey. Explore
+            recent work or browse all of my public repositories.
           </p>
         </div>
         <a
@@ -78,27 +90,80 @@ onMounted(loadRepositories)
       No public repositories to show yet. Check back soon.
     </p>
 
-    <div v-else class="repository-grid">
-      <article v-for="repository in repositories" :key="repository.id" class="repository-card">
-        <div class="repository-card-heading">
-          <span class="repository-mark" aria-hidden="true">⌘</span>
-          <span v-if="repository.language" class="repository-language">
-            {{ repository.language }}
-          </span>
+    <template v-else>
+      <div class="repository-controls" role="group" aria-label="Repository filters">
+        <label class="repository-search">
+          <span>Search projects</span>
+          <input
+            v-model="searchQuery"
+            type="search"
+            placeholder="Name or description"
+          />
+        </label>
+        <label>
+          <span>Language</span>
+          <select v-model="selectedLanguage">
+            <option v-for="language in availableLanguages" :key="language" :value="language">
+              {{ language }}
+            </option>
+          </select>
+        </label>
+        <label>
+          <span>Sort</span>
+          <select v-model="sortOrder">
+            <option value="updated">Recently updated</option>
+            <option value="name">Name</option>
+          </select>
+        </label>
+      </div>
+
+      <p class="repository-count" role="status" aria-live="polite">
+        {{ filteredRepositories.length }}
+        {{ filteredRepositories.length === 1 ? 'repository' : 'repositories' }} found
+      </p>
+
+      <p v-if="filteredRepositories.length === 0" class="repository-status" role="status">
+        No repositories match your filters.
+      </p>
+      <section v-else class="repository-section" aria-labelledby="recent-projects-heading">
+        <div class="repository-section-heading">
+          <div>
+            <p class="section-label"><span>01</span> {{ sortOrder === 'updated' ? 'Recent' : 'Filtered' }} projects</p>
+            <h2 id="recent-projects-heading">
+              {{ sortOrder === 'updated' ? 'Recently updated' : 'Projects to explore' }}
+            </h2>
+          </div>
+          <p>Start with these, or browse the rest of the repository list below.</p>
         </div>
-        <h2>
-          <a :href="repository.html_url" target="_blank" rel="noopener noreferrer">
-            {{ repository.name }} <span aria-hidden="true">↗</span>
-          </a>
-        </h2>
-        <p class="repository-description">
-          {{ repository.description || 'A project in progress from my software development journey.' }}
-        </p>
-        <div class="repository-details">
-          <span>★ {{ repository.stargazers_count }}</span>
-          <span>Updated {{ formatUpdatedDate(repository.updated_at) }}</span>
+        <div class="repository-grid repository-grid-featured">
+          <RepositoryCard
+            v-for="repository in highlightedRepositories"
+            :key="repository.id"
+            :repository="repository"
+            featured
+          />
         </div>
-      </article>
-    </div>
+      </section>
+
+      <section
+        v-if="remainingRepositories.length > 0"
+        class="repository-section repository-all-section"
+        aria-labelledby="all-projects-heading"
+      >
+        <div class="repository-section-heading repository-all-heading">
+          <div>
+            <p class="section-label"><span>02</span> The full collection</p>
+            <h2 id="all-projects-heading">All repositories</h2>
+          </div>
+        </div>
+        <div class="repository-grid">
+        <RepositoryCard
+          v-for="repository in remainingRepositories"
+          :key="repository.id"
+          :repository="repository"
+        />
+        </div>
+      </section>
+    </template>
   </main>
 </template>

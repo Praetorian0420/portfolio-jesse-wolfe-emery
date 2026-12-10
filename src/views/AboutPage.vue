@@ -1,6 +1,14 @@
 <script setup>
 const plannedPages = ['Home', 'About', 'Portfolio']
 
+const skillGroups = [
+  { name: 'Web fundamentals', skills: ['HTML5', 'CSS3', 'JavaScript'] },
+  { name: 'Frameworks', skills: ['Vue.js', 'Flask'] },
+  { name: 'Data', skills: ['SQL', 'SQLite'] },
+  { name: 'Tools', skills: ['Git', 'GitHub', 'VS Code', 'Netlify'] },
+  { name: 'Programming', skills: ['Python'] },
+]
+
 const palette = [
   { name: 'Ink', value: '#182a2b', className: 'ink' },
   { name: 'Parchment', value: '#f5f2eb', className: 'parchment' },
@@ -17,17 +25,28 @@ const palette = [
         <div class="about-copy">
           <h1>From hands-on work to software development.</h1>
           <p>
-            My name is Jesse Wolfe-Emery, and I’m studying software and web development at Central
-            Community College (CCC). Before returning to school, I spent several years working in
-            construction and manufacturing, where I developed strong problem-solving skills,
-            attention to detail, and a solid work ethic.
-          </p>
-          <p>
-            Since 2025, I’ve been building my technical skills through college coursework and
-            independent learning at home. I enjoy technology, web development, programming, and
-            exploring how software can solve real-world problems.
+            I’m a software and web development student at Central Community College, bringing a
+            hands-on background into building useful, reliable software.
           </p>
         </div>
+      </div>
+      <div class="portfolio-container about-timeline" aria-label="My path into software development">
+        <article class="about-milestone">
+          <span>Before returning to school</span>
+          <h2>Construction &amp; manufacturing</h2>
+          <p>
+            Several years of practical work helped me build problem-solving skills, attention to
+            detail, and a dependable work ethic.
+          </p>
+        </article>
+        <article class="about-milestone">
+          <span>2025 — present</span>
+          <h2>Studying software development</h2>
+          <p>
+            Coursework at CCC and independent projects are helping me grow my skills in programming
+            and web development.
+          </p>
+        </article>
       </div>
     </section>
 
@@ -35,31 +54,20 @@ const palette = [
       <div class="section-label"><span>02</span> Technical skills</div>
       <div class="about-skills-content">
         <div>
-          <h2>Tools I’m learning and building with.</h2>
+          <h2>Skills I’m developing.</h2>
           <p>
-            Through my studies and personal projects, I’ve gained experience with languages,
-            frameworks, and development tools. My projects have included website development,
-            responsive design, databases, version control, and application development.
-          </p>
-          <p>
-            Each project helps me strengthen my understanding of modern development practices and
-            software design.
+            I’m building practical experience through coursework and personal projects, and
+            continuing to strengthen my understanding of software design and development.
           </p>
         </div>
-        <ul class="about-skill-list" aria-label="Technical skills">
-          <li>HTML5</li>
-          <li>CSS3</li>
-          <li>JavaScript</li>
-          <li>Vue.js</li>
-          <li>Python</li>
-          <li>Flask</li>
-          <li>SQL</li>
-          <li>SQLite</li>
-          <li>Git</li>
-          <li>GitHub</li>
-          <li>VS Code</li>
-          <li>Netlify</li>
-        </ul>
+        <div class="about-skill-groups">
+          <section v-for="group in skillGroups" :key="group.name" class="about-skill-group">
+            <h3>{{ group.name }}</h3>
+            <ul class="about-skill-list" :aria-label="group.name">
+              <li v-for="skill in group.skills" :key="skill">{{ skill }}</li>
+            </ul>
+          </section>
+        </div>
       </div>
     </section>
 
@@ -69,54 +77,44 @@ const palette = [
         <div>
           <h2>Growing into a professional developer.</h2>
           <p>
-            My goal is to become a professional software developer and continue expanding my
-            knowledge of web technologies, programming, and software engineering. I’m especially
-            interested in web development, game design concepts, and how complex software systems
-            are built.
+            I want to grow into a professional developer by strengthening my software fundamentals,
+            exploring interactive systems, and building useful applications that solve real
+            problems.
           </p>
-          <p>
-            I plan to keep learning new tools and frameworks while building projects that challenge
-            me. Ultimately, I want to create useful applications that help people and demonstrate
-            what I’ve learned through education and hands-on experience.
-          </p>
+          <RouterLink class="about-project-link" to="/portfolio">
+            See my current projects <span aria-hidden="true">↗</span>
+          </RouterLink>
         </div>
         <span class="goals-mark" aria-hidden="true">✳</span>
       </div>
       <div class="goals-grid">
         <article class="goal-card">
-          <span class="goal-number">01 / DEVELOP</span>
-          <h3>Keep learning</h3>
-          <p>Expand my knowledge of web technologies, programming, and software engineering.</p>
+          <span class="goal-number">01 / STRENGTHEN</span>
+          <h3>Build strong fundamentals</h3>
+          <p>Practice programming, web development, and software engineering through coursework and projects.</p>
         </article>
         <article class="goal-card">
           <span class="goal-number">02 / EXPLORE</span>
-          <h3>Understand how systems work</h3>
-          <p>Explore game design concepts and the ideas behind complex software systems.</p>
+          <h3>Understand complex systems</h3>
+          <p>Learn how applications are designed and how interactive experiences are built.</p>
         </article>
         <article class="goal-card">
-          <span class="goal-number">03 / BUILD</span>
-          <h3>Take on new challenges</h3>
-          <p>Build projects that put new tools and ideas into practice.</p>
-        </article>
-        <article class="goal-card">
-          <span class="goal-number">04 / CONTRIBUTE</span>
-          <h3>Create useful applications</h3>
-          <p>Use my education and hands-on experience to make things that help people.</p>
+          <span class="goal-number">03 / CREATE</span>
+          <h3>Make useful software</h3>
+          <p>Turn new ideas into practical projects that solve real problems and help people.</p>
         </article>
       </div>
     </section>
 
     <section class="about-interests-section">
       <div class="portfolio-container about-interests-layout">
-        <div class="section-label"><span>04</span> Personal interests</div>
+        <div class="section-label"><span>04</span> Areas I enjoy exploring</div>
         <div>
-          <h2>Curiosity beyond the classroom.</h2>
+          <h2>Curiosity beyond the coursework.</h2>
           <ul class="about-interest-list">
-            <li>Web development and software engineering</li>
-            <li>Game design and programming concepts</li>
-            <li>Learning new technologies and development tools</li>
-            <li>Version control and collaborative development</li>
-            <li>Building personal coding projects</li>
+            <li>Game design and interactive programming</li>
+            <li>How complex software systems are built</li>
+            <li>Exploring new development tools and workflows</li>
           </ul>
         </div>
       </div>
@@ -124,12 +122,11 @@ const palette = [
 
     <section class="site-plan-section">
       <div class="portfolio-container">
-        <div class="section-label"><span>05</span> Design plan</div>
+        <div class="section-label"><span>05</span> Portfolio design notes</div>
         <div class="site-plan-heading">
-          <h2>A simple plan for the portfolio.</h2>
+          <h2>The thinking behind this site.</h2>
           <p>
-            The homepage introduces me today. These design elements show how the portfolio can grow
-            over the semester.
+            A quick look at the structure and visual choices that guide this portfolio.
           </p>
         </div>
         <div class="blueprint-grid portfolio-blueprint">
@@ -192,6 +189,59 @@ const palette = [
 </template>
 
 <style scoped>
+.about-section {
+  padding-bottom: 48px;
+}
+
+.about-timeline {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 36px;
+}
+
+.about-milestone {
+  padding: 20px 22px;
+  border: 1px solid #d7d8cf;
+  background: #f8f6f0;
+}
+
+.about-milestone > span {
+  color: #718268;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.about-milestone h2 {
+  margin: 12px 0 7px;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.about-milestone p {
+  margin: 0;
+  color: #626d66;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.about-project-link {
+  display: inline-flex;
+  gap: 7px;
+  margin-top: 15px;
+  color: #46554c;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.about-project-link span {
+  color: #d77d5d;
+}
+
 .about-skills-section {
   display: grid;
   grid-template-columns: 0.58fr 1.42fr;
@@ -202,7 +252,7 @@ const palette = [
 
 .about-skills-content {
   display: grid;
-  grid-template-columns: 1fr 0.9fr;
+  grid-template-columns: 1fr 1.05fr;
   align-items: start;
   gap: 32px;
 }
@@ -224,21 +274,36 @@ const palette = [
   line-height: 1.85;
 }
 
+.about-skill-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.about-skill-group h3 {
+  margin: 0 0 8px;
+  color: #626d66;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .about-skill-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .about-skill-list li {
-  padding: 9px 11px;
+  padding: 7px 9px;
   border: 1px solid #d7d8cf;
   background: #f8f6f0;
   color: #46554c;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
 }
 
@@ -259,8 +324,7 @@ const palette = [
 
 .about-interest-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 28px;
+  grid-template-columns: 1fr;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -280,9 +344,19 @@ const palette = [
     grid-template-columns: 1fr;
     gap: 20px;
   }
+
+  .about-skills-content {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
 }
 
 @media (max-width: 600px) {
+  .about-timeline {
+    grid-template-columns: 1fr;
+    margin-top: 25px;
+  }
+
   .about-skills-section {
     padding-block: 38px 55px;
   }
@@ -290,6 +364,10 @@ const palette = [
   .about-skills-content {
     grid-template-columns: 1fr;
     gap: 18px;
+  }
+
+  .about-skill-groups {
+    grid-template-columns: 1fr 1fr;
   }
 
   .about-interest-list {
